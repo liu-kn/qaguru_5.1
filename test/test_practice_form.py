@@ -12,19 +12,19 @@ def test_registration_form(browser):
     browser.element('#lastName').type('Testov')
     browser.element('#userEmail').type('test.testov@test.org')
 
-    # Выбираем пол (кликаем по label родителю найденного input по value)
+    # Выбираем пол
     browser.all('[name=gender]').element_by(have.value('Male')).element('..').click()
 
     # Вводим номер телефона
     browser.element('#userNumber').type('1234567890')
 
-    # Выбираем дату рождения через дейтпикер (год/месяц через select + клик по дню)
+    # Выбираем дату рождения через дейтпикер
     browser.element('#dateOfBirthInput').click()
     browser.element('.react-datepicker__year-select').type('2000')
     browser.element('.react-datepicker__month-select').type('January')
     browser.element("[aria-label*='January 1st']").click()
 
-    # Вводим предметы (автокомплит: ввод + Enter)
+    # Вводим предметы (автокомплит)
     browser.element('#subjectsInput').type('Physics').press_enter()
     browser.element('#subjectsInput').type('Maths').press_enter()
 
@@ -33,13 +33,13 @@ def test_registration_form(browser):
     browser.element('label[for="hobbies-checkbox-1"]').click()
     browser.element('label[for="hobbies-checkbox-2"]').click()
 
-    # Загружаем файл (по правилам без переменных — путь строкой; замени на существующий файл у тебя)
+    # Загружаем файл (по правилам без переменных)
     browser.element('#uploadPicture').send_keys(r'C:\Users\korol\OneDrive\Рабочий стол\picture.jpg')
 
     # Вводим адрес
     browser.element('#currentAddress').type('Test address')
 
-    # Выбираем штат и город (клик по контейнеру + клик по опции по точному тексту)
+    # Выбираем штат и город
     browser.element('#state').click()
     browser.all("[id^='react-select-3-option']").element_by(have.exact_text('NCR')).click()
 
@@ -52,7 +52,7 @@ def test_registration_form(browser):
     # Проверяем, что модалка появилась
     browser.element('.modal-content').should(be.visible)
 
-    # Проверяем содержимое результата (второй столбец таблицы)
+    # Проверяем содержимое результата
     browser.all('.table td:nth-child(2)').should(
         have.texts(
             'Test Testov',
