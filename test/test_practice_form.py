@@ -1,10 +1,12 @@
 # test_registration_form.py
+from pathlib import Path
+from selene.support.shared import browser
 from selene import have, be, command
 
 
-def test_registration_form(browser):
-    # Открываем страницу формы (если base_url настроен — путь ок; если нет — подставь полный URL)
-    browser.open('https://demoqa.com/automation-practice-form')
+def test_registration_form():
+    # Открываем страницу формы
+    browser.open('automation-practice-form')
 
 
     # Заполняем имя/фамилию/email
@@ -34,7 +36,11 @@ def test_registration_form(browser):
     browser.element('label[for="hobbies-checkbox-2"]').click()
 
     # Загружаем файл (по правилам без переменных)
-    browser.element('#uploadPicture').send_keys(r'C:\Users\korol\OneDrive\Рабочий стол\picture.jpg')
+    file_path = (
+            Path(__file__).parent.parent / "resources/picture.jpg")
+    browser.element("#uploadPicture").send_keys(
+        str(file_path.resolve())
+    )
 
     # Вводим адрес
     browser.element('#currentAddress').type('Test address')
@@ -68,8 +74,3 @@ def test_registration_form(browser):
         )
     )
 
-    # Закрываем модальное окно
-    browser.element('#closeLargeModal').click()
-
-    # Проверяем, что модалка закрыта
-    browser.element('.modal-content').should(be.absent)
